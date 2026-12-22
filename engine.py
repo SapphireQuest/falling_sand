@@ -47,4 +47,8 @@ def checkDiagonals(grid, row, col, columns):
         else:
             options = [-1,1]
             return row+1, col+random.choice(options)
-            
+
+
+def addFullBlocks(grid):
+    for c in range(14,19):
+        grid[12][c] = s.FULLBLOCK

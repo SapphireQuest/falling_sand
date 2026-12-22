@@ -22,6 +22,8 @@ def main():
     middle = e.findMiddle(numOfBlocksHorizontal)
     grid[0, middle] = s.SAND
 
+    e.addFullBlocks(grid)
+
     while running:
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():

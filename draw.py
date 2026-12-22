@@ -9,6 +9,9 @@ def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, of
             if grid[blockV, blockH] == s.SAND:
                color = s.YELLOW
                border = 0
+            elif grid[blockV, blockH] == s.FULLBLOCK:
+                color = s.RED
+                border = 0
             else:
                 color = s.WHITE
                 border = 1

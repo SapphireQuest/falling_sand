@@ -17,10 +17,11 @@ def main():
     running = True
     numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight = e.calculateBlockQuantity(WIDTH,HEIGHT, SIZEOFBLOCK)
     nextStep = 0
-    grid = np.zeros((numOfBlocksHorizontal, numOfBlocksVertical))
+    grid = np.zeros((numOfBlocksVertical, numOfBlocksHorizontal)) # first number of row, then number of column
     middle = e.findMiddle(numOfBlocksHorizontal)
-    grid[0][middle] = s.SAND
+    grid[0, middle] = s.SAND
 
+    print(numOfBlocksHorizontal, numOfBlocksVertical, middle)
     while running:
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():
@@ -32,7 +33,7 @@ def main():
         
         screen.fill(s.BLACK)
 
-        d.drawGrid(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, SIZEOFBLOCK)
+        d.drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, SIZEOFBLOCK, grid)
 
         if nextStep != 0:
             nextStep -= 1
@@ -40,7 +41,6 @@ def main():
             
             nextStep = 30
 
-        d.drawSand()
 
 
         pygame.display.flip()

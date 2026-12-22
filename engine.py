@@ -6,4 +6,4 @@ def calculateBlockQuantity(width, height, sizeOfBlock):
     return numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight
     
 def findMiddle(numOfBlocksHorizontal):
-    return numOfBlocksHorizontal//2
+    return (numOfBlocksHorizontal-1)//2

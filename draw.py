@@ -1,14 +1,21 @@
 import pygame
 import settings as s
 
-def drawGrid(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, sizeOfBlock):
+            
+
+
+def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, sizeOfBlock, grid):
     for blockH in range(numOfBlocksHorizontal):
         for blockV in range(numOfBlocksVertical):
+            
+            if grid[blockV, blockH] == s.SAND:
+               color = s.YELLOW
+               border = 0
+            else:
+                color = s.WHITE
+                border = 1
+
             x = blockH*sizeOfBlock
             y = blockV*sizeOfBlock
             rect = (x + offsetWidth, y + offsetHeight, sizeOfBlock, sizeOfBlock)
-            pygame.draw.rect(screen, s.WHITE, rect, 1)
-
-
-def drawSand():
-    
+            pygame.draw.rect(screen, color, rect, border)

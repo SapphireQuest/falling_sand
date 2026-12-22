@@ -1,8 +1,6 @@
 import pygame
 import settings as s
 
-            
-
 
 def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, sizeOfBlock, grid):
     for blockH in range(numOfBlocksHorizontal):

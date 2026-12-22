@@ -21,7 +21,6 @@ def main():
     middle = e.findMiddle(numOfBlocksHorizontal)
     grid[0, middle] = s.SAND
 
-    print(numOfBlocksHorizontal, numOfBlocksVertical, middle)
     while running:
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():
@@ -38,9 +37,10 @@ def main():
         if nextStep != 0:
             nextStep -= 1
         else:
-            
-            nextStep = 30
+            grid = e.moveSand(grid, numOfBlocksVertical, numOfBlocksHorizontal)
+            nextStep = s.NEXTSTEP
 
+        print(nextStep)
 
 
         pygame.display.flip()

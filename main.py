@@ -17,6 +17,7 @@ def main():
     running = True
     numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight = e.calculateBlockQuantity(WIDTH,HEIGHT, SIZEOFBLOCK)
     nextStep = 0
+    nextSand = s.NEXTSAND
     grid = np.zeros((numOfBlocksVertical, numOfBlocksHorizontal)) # first number of row, then number of column
     middle = e.findMiddle(numOfBlocksHorizontal)
     grid[0, middle] = s.SAND
@@ -38,9 +39,13 @@ def main():
             nextStep -= 1
         else:
             grid = e.moveSand(grid, numOfBlocksVertical, numOfBlocksHorizontal)
+            if nextSand != 0:
+                nextSand -= 1
+            else:
+                grid[0, middle] = s.SAND
+                nextSand = s.NEXTSAND
             nextStep = s.NEXTSTEP
 
-        print(nextStep)
 
 
         pygame.display.flip()

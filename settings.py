@@ -6,3 +6,4 @@ SAND = 1
 FULLBLOCK = 2
 
 NEXTSTEP = 20 # Fraction of 60 frames 
+NEXTSAND = 3

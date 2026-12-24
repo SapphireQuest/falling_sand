@@ -12,6 +12,9 @@ def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, of
             elif grid[blockV, blockH] == s.FULLBLOCK:
                 color = s.RED
                 border = 0
+            elif grid[blockV, blockH] == s.PLACER:
+                color = s.GREEN
+                border = 0
             else:
                 continue
                 # color = s.WHITE
@@ -29,9 +32,10 @@ def drawInstructions(screen, myfont):
         "SOLID BLOCK = 2",
         "ERASE = 3",
         "PAUSE = P",
-        "RESET = R"
+        "RESET = R",
+        "PLACER = LMB"
     ]
-    for i in range(5):
+    for i in range(len(texts)):
         label = myfont.render(texts[i], 1, (255,255,255))
         screen.blit(label, (10, i*15))
 

@@ -34,7 +34,15 @@ def main():
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False         
+                running = False
+            if event.type == pygame.MOUSEBUTTONUP:
+                mousePos = pygame.mouse.get_pos()
+
+                placementOkay = e.checkIfPossiblePlacement(mousePos, SIZEOFBLOCK, grid, numOfBlocksHorizontal)
+                if placementOkay:
+                    e.drawBlock(mousePos, SIZEOFBLOCK, grid, s.PLACER)
+
+
        
         if keys[pygame.K_ESCAPE]:
             running = False
@@ -93,7 +101,7 @@ def main():
                 if nextSand != 0:
                     nextSand -= 1
                 else:
-                    grid[0, middle] = s.SAND
+                    e.handlePlacers(grid, numOfBlocksVertical, numOfBlocksHorizontal)
                     nextSand = s.NEXTSAND
                 nextStep = s.NEXTSTEP
 

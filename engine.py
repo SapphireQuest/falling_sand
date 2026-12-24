@@ -71,3 +71,19 @@ def resetGrid(grid, rows, columns):
     for row in range(rows):
         for col in range(columns):
             grid[row, col] = 0
+
+def checkIfPossiblePlacement(mousePos, sizeOfBlock, grid, columns):
+    mouseY, _ = mousePos
+    blockY = mouseY // sizeOfBlock
+    okay = True
+    if blockY == columns:
+        okay = False
+    if np.count_nonzero(grid == 3) > 2:
+        okay = False
+    return okay
+
+def handlePlacers(grid, rows, columns):
+    for row in range(rows):
+        for col in range(columns):
+            if grid[row, col] == s.PLACER and grid[row+1, col] == 0:
+                grid[row+1, col] = s.SAND

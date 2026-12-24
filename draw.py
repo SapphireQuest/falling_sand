@@ -21,3 +21,16 @@ def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, of
             y = blockV*sizeOfBlock
             rect = (x + offsetWidth, y + offsetHeight, sizeOfBlock, sizeOfBlock)
             pygame.draw.rect(screen, color, rect, border)
+
+
+def drawInstructions(screen, myfont):
+    texts = [
+        "SAND = 1",
+        "SOLID BLOCK = 2",
+        "ERASE = 3",
+        "PAUSE = SPACE",
+        "RESET = R"
+    ]
+    for i in range(5):
+        label = myfont.render(texts[i], 1, (255,255,255))
+        screen.blit(label, (10, i*15))

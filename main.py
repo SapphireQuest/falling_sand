@@ -11,6 +11,7 @@ clock = pygame.time.Clock()
 WIDTH = screen.get_width()
 HEIGHT = screen.get_height()
 SIZEOFBLOCK = s.SIZEOFBLOCK
+myfont = pygame.font.SysFont("monospace", 15)
 
 
 
@@ -63,6 +64,7 @@ def main():
         
         
         screen.fill(s.BLACK)
+        d.drawInstructions(screen, myfont)
 
         d.drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, SIZEOFBLOCK, grid)
 

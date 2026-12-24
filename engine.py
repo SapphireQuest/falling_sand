@@ -58,3 +58,8 @@ def changeBlock(mousePos, sizeOfBlock, grid):
         grid[blockX, blockY] = 0
     elif grid[blockX, blockY] == 0:
         grid[blockX, blockY] = s.FULLBLOCK
+
+def resetGrid(grid, rows, columns):
+    for row in range(rows):
+        for col in range(columns):
+            grid[row, col] = 0

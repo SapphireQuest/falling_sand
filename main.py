@@ -34,7 +34,8 @@ def main():
                 
         if keys[pygame.K_ESCAPE]:
             running = False
-        
+        if keys[pygame.K_r]:
+            e.resetGrid(grid, numOfBlocksVertical, numOfBlocksHorizontal)        
         
         screen.fill(s.BLACK)
 

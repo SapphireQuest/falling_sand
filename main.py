@@ -15,6 +15,7 @@ SIZEOFBLOCK = 40
 
 def main():
     running = True
+    paused = False
     numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight = e.calculateBlockQuantity(WIDTH,HEIGHT, SIZEOFBLOCK)
     nextStep = 0
     nextSand = s.NEXTSAND
@@ -35,22 +36,26 @@ def main():
         if keys[pygame.K_ESCAPE]:
             running = False
         if keys[pygame.K_r]:
-            e.resetGrid(grid, numOfBlocksVertical, numOfBlocksHorizontal)        
+            e.resetGrid(grid, numOfBlocksVertical, numOfBlocksHorizontal)
+        if keys[pygame.K_SPACE]:
+            paused = not paused
+             
         
         screen.fill(s.BLACK)
 
         d.drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight, SIZEOFBLOCK, grid)
 
-        if nextStep != 0:
-            nextStep -= 1
-        else:
-            grid = e.moveSand(grid, numOfBlocksVertical, numOfBlocksHorizontal)
-            if nextSand != 0:
-                nextSand -= 1
+        if not paused:
+            if nextStep != 0:
+                nextStep -= 1
             else:
-                grid[0, middle] = s.SAND
-                nextSand = s.NEXTSAND
-            nextStep = s.NEXTSTEP
+                grid = e.moveSand(grid, numOfBlocksVertical, numOfBlocksHorizontal)
+                if nextSand != 0:
+                    nextSand -= 1
+                else:
+                    grid[0, middle] = s.SAND
+                    nextSand = s.NEXTSAND
+                nextStep = s.NEXTSTEP
 
 
 

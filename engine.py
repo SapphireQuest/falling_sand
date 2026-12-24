@@ -33,20 +33,30 @@ def moveSand(grid, rows, columns):
 
 
 def checkDiagonals(grid, row, col, columns):
-    if col == 0: 
-        return row+1, 1
-    elif col == columns-1:
+    if col == 0 and grid[row+1, col+1] == 0:
+        return row+1, col+1
+
+    elif col == 0 and grid[row+1, col+1] != 0:
+        return row, col
+
+    elif col == columns-1 and grid[row+1, col-1] == 0:
         return row+1, col-1
+
+    elif col == columns-1 and grid[row+1, col-1] != 0:
+        return row, col
+    
+    elif grid[row+1, col-1] != 0 and grid[row+1, col+1] != 0:
+        return row, col
+    
+    elif grid[row+1, col-1] != 0 and grid[row+1, col+1] == 0:
+        return row+1, col+1
+    
+    elif grid[row+1, col-1] == 0 and grid[row+1, col+1] != 0:
+        return row+1, col-1
+    
     else:
-        if grid[row+1, col-1] != 0 and grid[row+1, col+1] != 0:
-            return row, col
-        elif grid[row+1, col-1] != 0 and grid[row+1, col+1] == 0:
-            return row+1, col+1
-        elif grid[row+1, col-1] == 0 and grid[row+1, col+1] != 0:
-            return row+1, col-1
-        else:
-            options = [-1,1]
-            return row+1, col+random.choice(options)
+        options = [-1,1]
+        return row+1, col+random.choice(options)
 
 
 

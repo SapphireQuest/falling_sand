@@ -22,13 +22,16 @@ def main():
     middle = e.findMiddle(numOfBlocksHorizontal)
     grid[0, middle] = s.SAND
 
-    e.addFullBlocks(grid)
 
     while running:
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            if event.type == pygame.MOUSEBUTTONUP:
+                mousePos = pygame.mouse.get_pos()
+                e.changeBlock(mousePos, SIZEOFBLOCK, grid) 
+                
         if keys[pygame.K_ESCAPE]:
             running = False
         

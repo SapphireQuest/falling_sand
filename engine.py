@@ -49,6 +49,12 @@ def checkDiagonals(grid, row, col, columns):
             return row+1, col+random.choice(options)
 
 
-def addFullBlocks(grid):
-    for c in range(14,19):
-        grid[12][c] = s.FULLBLOCK
+
+def changeBlock(mousePos, sizeOfBlock, grid):
+    mouseY, mouseX = mousePos
+    blockX = mouseX // sizeOfBlock
+    blockY = mouseY // sizeOfBlock
+    if grid[blockX, blockY] == s.FULLBLOCK:
+        grid[blockX, blockY] = 0
+    elif grid[blockX, blockY] == 0:
+        grid[blockX, blockY] = s.FULLBLOCK

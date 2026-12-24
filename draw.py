@@ -28,9 +28,18 @@ def drawInstructions(screen, myfont):
         "SAND = 1",
         "SOLID BLOCK = 2",
         "ERASE = 3",
-        "PAUSE = SPACE",
+        "PAUSE = P",
         "RESET = R"
     ]
     for i in range(5):
         label = myfont.render(texts[i], 1, (255,255,255))
         screen.blit(label, (10, i*15))
+
+def drawPause(screen, myfont, width):
+    label = myfont.render("PAUSED", 1, (255,255,255))
+    screen.blit(label, (width - 100, 25))
+
+
+def drawMode(screen, myfont, width, message):
+    label = myfont.render(message, 1, (255,255,255))
+    screen.blit(label, (width - 100, 10))

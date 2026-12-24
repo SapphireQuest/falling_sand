@@ -60,14 +60,12 @@ def checkDiagonals(grid, row, col, columns):
 
 
 
-def changeBlock(mousePos, sizeOfBlock, grid):
+def drawBlock(mousePos, sizeOfBlock, grid, typeOfBlock):
     mouseY, mouseX = mousePos
     blockX = mouseX // sizeOfBlock
     blockY = mouseY // sizeOfBlock
-    if grid[blockX, blockY] == s.FULLBLOCK:
-        grid[blockX, blockY] = 0
-    elif grid[blockX, blockY] == 0:
-        grid[blockX, blockY] = s.FULLBLOCK
+    if grid[blockX, blockY] != typeOfBlock:
+        grid[blockX, blockY] = typeOfBlock    
 
 def resetGrid(grid, rows, columns):
     for row in range(rows):

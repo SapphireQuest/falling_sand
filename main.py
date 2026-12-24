@@ -10,12 +10,16 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 WIDTH = screen.get_width()
 HEIGHT = screen.get_height()
-SIZEOFBLOCK = 40
+SIZEOFBLOCK = s.SIZEOFBLOCK
+
 
 
 def main():
     running = True
     paused = False
+    sandMode = False
+    solidBlockMode = False
+    eraseMode = False
     numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, offsetHeight = e.calculateBlockQuantity(WIDTH,HEIGHT, SIZEOFBLOCK)
     nextStep = 0
     nextSand = s.NEXTSAND
@@ -28,18 +32,35 @@ def main():
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False
-            if event.type == pygame.MOUSEBUTTONUP:
-                mousePos = pygame.mouse.get_pos()
-                e.changeBlock(mousePos, SIZEOFBLOCK, grid) 
-                
+                running = False         
+       
         if keys[pygame.K_ESCAPE]:
             running = False
         if keys[pygame.K_r]:
             e.resetGrid(grid, numOfBlocksVertical, numOfBlocksHorizontal)
         if keys[pygame.K_SPACE]:
             paused = not paused
+        if keys[pygame.K_1]:
+            if not eraseMode and not solidBlockMode:
+                sandMode = not sandMode
+        if keys[pygame.K_2]:
+            if not eraseMode and not sandMode:
+                solidBlockMode = not solidBlockMode
+        if keys[pygame.K_3]:
+            if not sandMode and not solidBlockMode:
+                eraseMode = not eraseMode
              
+        
+        mousePos = pygame.mouse.get_pos()
+        if solidBlockMode:
+            e.drawBlock(mousePos, SIZEOFBLOCK, grid, s.FULLBLOCK) 
+
+        if eraseMode:
+            e.drawBlock(mousePos, SIZEOFBLOCK, grid, 0)
+
+        if sandMode:
+            e.drawBlock(mousePos, SIZEOFBLOCK, grid, s.SAND)
+        
         
         screen.fill(s.BLACK)
 

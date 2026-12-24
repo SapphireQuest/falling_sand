@@ -13,8 +13,9 @@ def drawSand(screen, numOfBlocksHorizontal, numOfBlocksVertical, offsetWidth, of
                 color = s.RED
                 border = 0
             else:
-                color = s.WHITE
-                border = 1
+                continue
+                # color = s.WHITE
+                # border = 1
 
             x = blockH*sizeOfBlock
             y = blockV*sizeOfBlock
